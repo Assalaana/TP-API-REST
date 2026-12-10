@@ -1,0 +1,149 @@
+:root {
+  --fond: #faf7f2;
+  --carte: #ffffff;
+  --texte: #2b2622;
+  --texte-doux: #6f655c;
+  --bordure: #e7e0d6;
+  --accent: #c2562d;
+  --accent-fonce: #a2441f;
+  --danger: #b3261e;
+  --facile: #2e7d4f;
+  --moyenne: #b7791f;
+  --difficile: #b3261e;
+  --rayon: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  background: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+}
+.entete-contenu, .contenu {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.entete-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+h1 { margin: 0; font-size: 1.6rem; }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  border: 1px solid var(--bordure);
+  background: var(--carte);
+  color: var(--texte);
+  padding: 9px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bouton:hover { background: var(--fond); }
+.bouton-principal { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bouton-principal:hover { background: var(--accent-fonce); }
+.bouton-danger { color: var(--danger); border-color: var(--danger); }
+.bouton-danger:hover { background: #fbeceb; }
+
+/* ---------- Filtres ---------- */
+.filtres {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 20px;
+  flex-wrap: wrap;
+}
+.filtres input { flex: 1; min-width: 200px; }
+
+input, select, textarea {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--texte);
+  width: 100%;
+}
+.filtres select { width: auto; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- Liste des recettes ---------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 16px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: transform .1s, box-shadow .1s;
+}
+.carte:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+.carte h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.carte .ingredients { color: var(--texte-doux); font-size: .9rem; margin: 8px 0 0; }
+
+.infos { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--texte-doux); margin: 0; }
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.badge-facile { background: var(--facile); }
+.badge-moyenne { background: var(--moyenne); }
+.badge-difficile { background: var(--difficile); }
+
+.vide { color: var(--texte-doux); text-align: center; padding: 40px 0; }
+.message { background: #e8f3ec; color: var(--facile); padding: 10px 14px; border-radius: 8px; }
+.erreur { color: var(--danger); margin: 0; }
+
+/* ---------- Fenêtres ---------- */
+.fenetre {
+  border: none;
+  border-radius: var(--rayon);
+  padding: 20px;
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  background: var(--carte);
+  color: var(--texte);
+}
+.fenetre::backdrop { background: rgba(30, 24, 20, .45); }
+.fenetre-entete { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.fenetre h2 { margin: 0 0 8px; }
+.fenetre h3 { margin: 18px 0 6px; font-size: 1rem; }
+.fermer {
+  border: none; background: none; font-size: 1.6rem; line-height: 1;
+  cursor: pointer; color: var(--texte-doux); padding: 0 4px;
+}
+
+form label { display: block; font-weight: 600; margin-top: 12px; }
+form label input, form label select, form label textarea { margin-top: 4px; font-weight: normal; }
+.aide { font-weight: normal; color: var(--texte-doux); font-size: .9rem; }
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+@media (max-width: 480px) {
+  .deux-colonnes { grid-template-columns: 1fr; }
+  h1 { font-size: 1.3rem; }
+}

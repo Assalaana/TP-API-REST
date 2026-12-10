@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes recettes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="entete-contenu">
+      <h1>Mes recettes</h1>
+      <button id="bouton-ajouter" class="bouton bouton-principal">+ Nouvelle recette</button>
+    </div>
+  </header>
+
+  <main class="contenu">
+
+    <!-- Barre de recherche et filtre : GET /api/recettes?recherche=...&difficulte=... -->
+    <div class="filtres">
+      <input id="recherche" type="search" placeholder="Rechercher une recette…">
+      <select id="filtre-difficulte">
+        <option value="">Toutes les difficultés</option>
+        <option value="facile">Facile</option>
+        <option value="moyenne">Moyenne</option>
+        <option value="difficile">Difficile</option>
+      </select>
+    </div>
+
+    <p id="message" class="message" hidden></p>
+
+    <!-- La liste des recettes, remplie par app.js -->
+    <div id="liste" class="grille"></div>
+    <p id="vide" class="vide" hidden>Aucune recette trouvée.</p>
+  </main>
+
+  <!-- Fenêtre : détail d'une recette -->
+  <dialog id="fenetre-detail" class="fenetre">
+    <article>
+      <div class="fenetre-entete">
+        <h2 id="detail-nom"></h2>
+        <button class="fermer" data-fermer aria-label="Fermer">×</button>
+      </div>
+      <p id="detail-infos" class="infos"></p>
+      <h3>Ingrédients</h3>
+      <ul id="detail-ingredients"></ul>
+      <h3>Étapes</h3>
+      <ol id="detail-etapes"></ol>
+      <div class="actions">
+        <button id="bouton-supprimer" class="bouton bouton-danger">Supprimer</button>
+        <button id="bouton-modifier" class="bouton bouton-principal">Modifier</button>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- Fenêtre : formulaire pour créer (POST) ou modifier (PUT) -->
+  <dialog id="fenetre-formulaire" class="fenetre">
+    <form id="formulaire">
+      <div class="fenetre-entete">
+        <h2 id="formulaire-titre">Nouvelle recette</h2>
+        <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
+      </div>
+
+      <label>Nom
+        <input name="nom" required maxlength="100">
+      </label>
+
+      <div class="deux-colonnes">
+        <label>Temps (minutes)
+          <input name="temps_minutes" type="number" min="1" max="1440" required>
+        </label>
+        <label>Difficulté
+          <select name="difficulte" required>
+            <option value="facile">Facile</option>
+            <option value="moyenne">Moyenne</option>
+            <option value="difficile">Difficile</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Ingrédients <span class="aide">(un par ligne)</span>
+        <textarea name="ingredients" rows="5" required></textarea>
+      </label>
+
+      <label>Étapes <span class="aide">(une par ligne)</span>
+        <textarea name="etapes" rows="5" required></textarea>
+      </label>
+
+      <p id="formulaire-erreur" class="erreur" hidden></p>
+
+      <div class="actions">
+        <button type="button" class="bouton" data-fermer>Annuler</button>
+        <button type="submit" class="bouton bouton-principal">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
